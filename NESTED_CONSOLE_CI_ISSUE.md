@@ -110,7 +110,7 @@ Locally:
 Useful local commands:
 
 ```sh
-npm run typecheck
+bun run typecheck
 node --test --test-concurrency=1 --experimental-strip-types src/host/integration.test.ts --test-reporter tap --test-reporter-destination stdout
 ```
 

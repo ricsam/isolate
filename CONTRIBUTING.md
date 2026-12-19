@@ -1,5 +1,28 @@
 # Contributing
 
+## Development
+
+The repository installs its dependencies with [Bun](https://bun.sh) (`bun.lock`). The library, its tests and the
+native addon run on Node.js 24.
+
+```sh
+git submodule update --init --recursive  # vendor/isolated-vm
+bun install                              # also compiles the vendored @ricsam/isolated-vm addon
+bun run build
+bun run typecheck
+bunx playwright install chromium         # once, for the browser tests
+bun run test
+```
+
+- `vendor/isolated-vm` is a workspace package. Its `install` script builds the addon with `node-gyp` (a pinned
+  devDependency) when `bun install` runs; `bun run --cwd vendor/isolated-vm rebuild` rebuilds it and
+  `bun run --cwd vendor/isolated-vm test` runs its own tests.
+- `bunfig.toml` only installs package versions published at least 3 days ago (`minimumReleaseAge`), except the
+  owner's own packages listed in `minimumReleaseAgeExcludes`. `bun install --frozen-lockfile` installs the locked
+  versions as they are.
+- Releases still publish with the npm CLI: the publish workflow installs with Bun, and `changeset publish` runs
+  `npm publish` (trusted publishing with provenance).
+
 ## Public API Design Rules
 
 When adding or evolving public APIs in this repository, follow these rules:

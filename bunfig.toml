@@ -1,0 +1,10 @@
+[install]
+# Supply-chain policy (19 December 2026): install only versions published at least 3 days ago.
+# Exempt by exact name (Bun has no scope globs): Richard's own packages that this repo installs,
+# those the npm account ricsam publishes (not @anocca/*). Add one when this repo starts using it.
+# An urgent fix younger than 3 days gets a pinned entry ("pkg@1.2.3") with a dated comment,
+# removed once the version is 3 days old.
+minimumReleaseAge = 259200
+minimumReleaseAgeExcludes = ["@ricsam/isolated-vm"]
+# npm's flat node_modules layout, which this repo was built and tested with.
+linker = "hoisted"

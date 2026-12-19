@@ -81,6 +81,7 @@
     "@changesets/cli": "latest",
     "@types/node": "^24",
     "changeset": "npm:@changesets/cli@latest",
+    "node-gyp": "^13.0.0",
     "playwright": "^1",
     "typescript": "^5"
   },
